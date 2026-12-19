@@ -5,7 +5,7 @@
 // Uses the system `tar` (bsdtar on Windows 10+, macOS and most Linux) to write the zip.
 // Usage: node tools/package.js [--personal]
 // --personal takes the sounds from personal/sounds/ (not in the repository) instead of media/.
-// Never publish that build.
+// Never publish that build. It keeps its own publisher ID, so it does not mix with the published one.
 
 const fs = require('fs');
 const path = require('path');
@@ -16,6 +16,9 @@ const pkg = JSON.parse(fs.readFileSync(path.join(root, 'package.json'), 'utf8'))
 const files = ['package.json', 'extension.js', 'overlay.js', 'editorOverlay.js', 'watch-children.ps1', 'README.md', 'LICENSE'];
 const mediaDir = path.join(root, 'media');
 const personal = process.argv.includes('--personal');
+if (personal) {
+  pkg.publisher = 'local-dev';
+}
 const soundsDir = personal ? path.join(root, 'personal', 'sounds') : mediaDir;
 
 const stage = path.join(root, 'build', 'vsix');
@@ -24,6 +27,9 @@ fs.mkdirSync(path.join(stage, 'extension', 'media', 'images'), { recursive: true
 
 for (const file of files) {
   fs.copyFileSync(path.join(root, file), path.join(stage, 'extension', file));
+}
+if (personal) {
+  fs.writeFileSync(path.join(stage, 'extension', 'package.json'), `${JSON.stringify(pkg, null, 2)}\n`);
 }
 for (const file of fs.readdirSync(soundsDir).filter((f) => f.endsWith('.wav'))) {
   fs.copyFileSync(path.join(soundsDir, file), path.join(stage, 'extension', 'media', file));

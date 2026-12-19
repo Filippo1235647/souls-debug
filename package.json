@@ -2,7 +2,7 @@
   "name": "souls-debug",
   "displayName": "Souls Debug",
   "description": "Souls-like cinematic text and sound effects for your debug sessions: start, exceptions, crashes and clean exits.",
-  "version": "0.5.1",
+  "version": "0.5.2",
   "publisher": "filippo1235647",
   "icon": "media/icon.png",
   "galleryBanner": {

@@ -62,7 +62,7 @@ This is an unofficial fan project. It contains no game assets and is not affilia
 `node tools/package.js` creates `souls-debug-<version>.vsix`, which you can install with:
 
 ```
-code --install-extension souls-debug-0.5.1.vsix
+code --install-extension souls-debug-0.5.2.vsix
 ```
 
 ## License
