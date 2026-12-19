@@ -67,4 +67,4 @@ code --install-extension souls-debug-0.5.1.vsix
 
 ## License
 
-[MIT](LICENSE)
+[MIT](https://github.com/Filippo1235647/souls-debug/blob/main/LICENSE)
