@@ -1,0 +1,200 @@
+{
+  "name": "souls-debug",
+  "displayName": "Souls Debug",
+  "description": "Souls-like cinematic text and sound effects for your debug sessions: start, exceptions, crashes and clean exits.",
+  "version": "0.5.0",
+  "publisher": "local-dev",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Filippo1235647/souls-debug.git"
+  },
+  "bugs": {
+    "url": "https://github.com/Filippo1235647/souls-debug/issues"
+  },
+  "engines": {
+    "vscode": "^1.90.0"
+  },
+  "categories": [
+    "Debuggers",
+    "Other"
+  ],
+  "keywords": [
+    "debug",
+    "souls",
+    "program crashed",
+    "sound",
+    "fun"
+  ],
+  "main": "./extension.js",
+  "activationEvents": [
+    "onDebug",
+    "onStartupFinished"
+  ],
+  "extensionKind": [
+    "ui",
+    "workspace"
+  ],
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": true
+    },
+    "virtualWorkspaces": true
+  },
+  "contributes": {
+    "commands": [
+      {
+        "command": "soulsDebug.preview",
+        "title": "Souls Debug: Preview Effect"
+      },
+      {
+        "command": "soulsDebug.toggle",
+        "title": "Souls Debug: Toggle On/Off"
+      },
+      {
+        "command": "soulsDebug.showLog",
+        "title": "Souls Debug: Show Log"
+      }
+    ],
+    "configuration": {
+      "title": "Souls Debug",
+      "properties": {
+        "soulsDebug.enabled": {
+          "type": "boolean",
+          "default": true,
+          "description": "Turn all Souls Debug effects on or off."
+        },
+        "soulsDebug.sound": {
+          "type": "boolean",
+          "default": true,
+          "description": "Play a sound effect with the text."
+        },
+        "soulsDebug.useImages": {
+          "type": "boolean",
+          "default": true,
+          "description": "Use the pre-rendered souls-like banners (only for the default texts). Off = plain HTML text."
+        },
+        "soulsDebug.display": {
+          "type": "string",
+          "enum": [
+            "editor",
+            "tab"
+          ],
+          "enumDescriptions": [
+            "Draw the banner on top of the code in the current editor.",
+            "Open the banner in a temporary tab that covers the editor."
+          ],
+          "default": "editor",
+          "description": "Where the banner appears. With no editor open, it always uses a temporary tab."
+        },
+        "soulsDebug.duration": {
+          "type": "number",
+          "default": 4000,
+          "minimum": 1500,
+          "maximum": 15000,
+          "description": "How long the text stays on screen, in milliseconds."
+        },
+        "soulsDebug.onStart": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show the effect when a debug session starts."
+        },
+        "soulsDebug.onException": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show the effect when the debugger stops on an exception."
+        },
+        "soulsDebug.onExitError": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show the effect when the program exits with a non-zero exit code."
+        },
+        "soulsDebug.onExitSuccess": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show the effect when the program exits with exit code 0."
+        },
+        "soulsDebug.onBreakpoint": {
+          "type": "boolean",
+          "default": false,
+          "description": "Show the effect every time a breakpoint is hit (can get noisy)."
+        },
+        "soulsDebug.onTerminalRun": {
+          "type": "boolean",
+          "default": true,
+          "markdownDescription": "Also react to programs run in the integrated terminal without the debugger (for example the **Run Python File** button). Needs terminal shell integration (on by default)."
+        },
+        "soulsDebug.terminalCommands": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "default": [
+            "python",
+            "python3",
+            "py",
+            "pythonw",
+            "node",
+            "deno",
+            "bun",
+            "ruby",
+            "php",
+            "java",
+            "dotnet",
+            "go",
+            "cargo",
+            "perl",
+            "rscript"
+          ],
+          "description": "Terminal commands that count as running a program (executable name without extension)."
+        },
+        "soulsDebug.texts": {
+          "type": "object",
+          "default": {
+            "start": "DEBUG STARTED",
+            "death": "PROGRAM CRASHED",
+            "victory": "VICTORY ACHIEVED",
+            "breakpoint": "BREAKPOINT REACHED"
+          },
+          "properties": {
+            "start": {
+              "type": "string"
+            },
+            "death": {
+              "type": "string"
+            },
+            "victory": {
+              "type": "string"
+            },
+            "breakpoint": {
+              "type": "string"
+            }
+          },
+          "additionalProperties": false,
+          "description": "Text shown for each event."
+        },
+        "soulsDebug.customSounds": {
+          "type": "object",
+          "scope": "machine",
+          "default": {},
+          "properties": {
+            "start": {
+              "type": "string"
+            },
+            "death": {
+              "type": "string"
+            },
+            "victory": {
+              "type": "string"
+            },
+            "breakpoint": {
+              "type": "string"
+            }
+          },
+          "additionalProperties": false,
+          "markdownDescription": "Absolute paths to your own sound files, per event. On Windows use `.wav` files. Empty = built-in sound. Can only be set in user settings."
+        }
+      }
+    }
+  }
+}
