@@ -2,8 +2,13 @@
   "name": "souls-debug",
   "displayName": "Souls Debug",
   "description": "Souls-like cinematic text and sound effects for your debug sessions: start, exceptions, crashes and clean exits.",
-  "version": "0.5.0",
+  "version": "0.5.1",
   "publisher": "local-dev",
+  "icon": "media/icon.png",
+  "galleryBanner": {
+    "color": "#161011",
+    "theme": "dark"
+  },
   "license": "MIT",
   "repository": {
     "type": "git",
@@ -81,7 +86,7 @@
             "tab"
           ],
           "enumDescriptions": [
-            "Draw the banner on top of the code in the current editor.",
+            "Draw the banner on top of the code, in the middle of the window.",
             "Open the banner in a temporary tab that covers the editor."
           ],
           "default": "editor",

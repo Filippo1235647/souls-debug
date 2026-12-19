@@ -28,6 +28,7 @@ for (const file of files) {
 for (const file of fs.readdirSync(soundsDir).filter((f) => f.endsWith('.wav'))) {
   fs.copyFileSync(path.join(soundsDir, file), path.join(stage, 'extension', 'media', file));
 }
+fs.copyFileSync(path.join(root, pkg.icon), path.join(stage, 'extension', pkg.icon));
 const imagesDir = path.join(mediaDir, 'images');
 const captionsDir = path.join(mediaDir, 'images', 'textonly');
 if (fs.existsSync(captionsDir)) {
@@ -55,12 +56,17 @@ fs.writeFileSync(
     <Tags>${xml(pkg.keywords.join(','))}</Tags>
     <Categories>${xml(pkg.categories.join(','))}</Categories>
     <GalleryFlags>Public</GalleryFlags>
+    <Icon>extension/${xml(pkg.icon)}</Icon>
     <Properties>
       <Property Id="Microsoft.VisualStudio.Code.Engine" Value="${xml(pkg.engines.vscode)}" />
       <Property Id="Microsoft.VisualStudio.Code.ExtensionDependencies" Value="" />
       <Property Id="Microsoft.VisualStudio.Code.ExtensionPack" Value="" />
       <Property Id="Microsoft.VisualStudio.Code.ExtensionKind" Value="${xml(pkg.extensionKind.join(','))}" />
       <Property Id="Microsoft.VisualStudio.Code.LocalizedLanguages" Value="" />
+      <Property Id="Microsoft.VisualStudio.Services.Links.Source" Value="${xml(pkg.repository.url)}" />
+      <Property Id="Microsoft.VisualStudio.Services.Links.Support" Value="${xml(pkg.bugs.url)}" />
+      <Property Id="Microsoft.VisualStudio.Services.Branding.Color" Value="${xml(pkg.galleryBanner.color)}" />
+      <Property Id="Microsoft.VisualStudio.Services.Branding.Theme" Value="${xml(pkg.galleryBanner.theme)}" />
       <Property Id="Microsoft.VisualStudio.Services.GitHubFlavoredMarkdown" Value="true" />
       <Property Id="Microsoft.VisualStudio.Services.Content.Pricing" Value="Free" />
     </Properties>
@@ -73,6 +79,7 @@ fs.writeFileSync(
     <Asset Type="Microsoft.VisualStudio.Code.Manifest" Path="extension/package.json" Addressable="true" />
     <Asset Type="Microsoft.VisualStudio.Services.Content.Details" Path="extension/README.md" Addressable="true" />
     <Asset Type="Microsoft.VisualStudio.Services.Content.License" Path="extension/LICENSE" Addressable="true" />
+    <Asset Type="Microsoft.VisualStudio.Services.Icons.Default" Path="extension/${xml(pkg.icon)}" Addressable="true" />
   </Assets>
 </PackageManifest>
 `

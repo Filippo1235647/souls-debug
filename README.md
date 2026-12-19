@@ -1,7 +1,7 @@
 # Souls Debug
 
 Souls-like cinematic banners with sound effects when you debug or run your code in VS Code.
-The banner fades in on top of the code, in the middle of the editor, then fades out.
+The banner fades in on top of the code, in the middle of the window, then fades out.
 
 | Event | Banner (default) |
 | --- | --- |
@@ -62,7 +62,7 @@ This is an unofficial fan project. It contains no game assets and is not affilia
 `node tools/package.js` creates `souls-debug-<version>.vsix`, which you can install with:
 
 ```
-code --install-extension souls-debug-0.5.0.vsix
+code --install-extension souls-debug-0.5.1.vsix
 ```
 
 ## License
