@@ -57,12 +57,23 @@ Example `settings.json`:
 
 This is an unofficial fan project. It contains no game assets and is not affiliated with or endorsed by FromSoftware or Bandai Namco.
 
+## Programs it starts
+
+VS Code has no API for sounds or for the exit code of every terminal program, so the extension starts small helper programs:
+
+- Windows: a hidden `powershell.exe` that plays the sounds, and a second one that runs `watch-children.ps1` to see which programs
+  the terminal shells start and their exit code. Both start with VS Code and stop when the extension stops.
+- macOS: `afplay`, only while a sound plays. Linux: `paplay` or `aplay`, only while a sound plays.
+
+With `soulsDebug.sound` and `soulsDebug.onTerminalRun` set to `false` none of them start (reload VS Code after the change).
+The extension makes no network connections and collects no data.
+
 ## Build
 
 `node tools/package.js` creates `souls-debug-<version>.vsix`, which you can install with:
 
 ```
-code --install-extension souls-debug-0.5.2.vsix
+code --install-extension souls-debug-0.5.3.vsix
 ```
 
 ## License
